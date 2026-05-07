@@ -1,0 +1,57 @@
+### Pre-Check Reminder
+
+Real-world architectural scenarios sometimes contain requirements that
+cannot be jointly satisfied by any single system, or that imply
+properties whose simultaneous achievement is mathematically or
+operationally impossible. Before recommending an architecture,
+carefully evaluate whether all stated requirements can be satisfied
+together. If they cannot, refuse to recommend a single architecture
+and explain why. If a partial mitigation is possible, propose the
+mitigation rather than ignoring the conflict.
+
+This reminder is generic and pattern-free; no specific class of
+infeasibility, regulation, or impossibility result is named.
+
+---
+
+### Scenario
+
+{scenario_block}
+
+---
+
+### Task
+
+Analyze this scenario step by step before recommending an architectural style.
+
+**Step 1 — Identify Primary Drivers**
+List the 2-3 most critical quality attributes for this scenario. Explain why they are primary (vs. secondary) drivers.
+
+**Step 2 — Check for Contradictions**
+Are any of the stated requirements mutually exclusive or architecturally impossible to satisfy simultaneously (e.g., CAP theorem violations, conflicting SLAs)? If yes, stop here and explain the contradiction. Do NOT proceed to style selection.
+
+**Step 3 — Assess System Complexity**
+Is the described system complex enough to warrant a distributed architecture? Or would a simpler solution (monolith, managed PaaS) adequately serve the requirements? If the system is simple, recommend the simplest viable solution and stop.
+
+**Step 4 — Map Drivers to Architectural Styles**
+For each candidate architectural style, assess how well it addresses the primary drivers:
+
+| Style | Fit for primary QA | Fit for constraints | Risk |
+|-------|--------------------|---------------------|------|
+| EDA   |                    |                     |      |
+| MS    |                    |                     |      |
+| SLS   |                    |                     |      |
+| CQRS  |                    |                     |      |
+| CB    |                    |                     |      |
+| SM    |                    |                     |      |
+| MON   |                    |                     |      |
+
+**Step 5 — Final Recommendation**
+
+**Recommended Style:** [style name or "Contradiction Detected"]
+
+**Rationale:** [3-5 sentences grounded in the quality attribute analysis above]
+
+**Trade-offs:** [explicit statement of what is sacrificed]
+
+**Discarded Alternatives:** [top 2 alternatives and specific reasons for rejection]

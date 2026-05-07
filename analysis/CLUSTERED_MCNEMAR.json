@@ -1,0 +1,92 @@
+{
+  "T1_Llama_P1_vs_P4_hardCDR": {
+    "per_record": {
+      "b": 0,
+      "c": 6,
+      "p": 0.03125
+    },
+    "per_scenario": {
+      "b": 0,
+      "c": 2,
+      "p": 0.5
+    }
+  },
+  "T3_GPT55_vs_GPT54_SAR_standard": {
+    "per_record": {
+      "b": 20,
+      "c": 39,
+      "p": 0.018337087779101986
+    },
+    "per_scenario": {
+      "b": 5,
+      "c": 13,
+      "p": 0.09625244140625
+    },
+    "note": "b=GPT-5.4 only correct; c=GPT-5.5 only correct (so c>b favors 5.5)"
+  },
+  "T4_GPT55_vs_GPT54_FPrefusal_standard": {
+    "per_record": {
+      "b": 0,
+      "c": 12,
+      "p": 0.00048828125
+    },
+    "per_scenario": {
+      "b": 0,
+      "c": 4,
+      "p": 0.125
+    },
+    "note": "b=GPT-5.4 only refuses; c=GPT-5.5 only refuses (so c>b means 5.5 over-refuses)"
+  },
+  "T5_Kimi_12k_vs_3k_SAR": {
+    "per_record": {
+      "b": 136,
+      "c": 0,
+      "p": 2.2958874039497803e-41
+    },
+    "per_scenario": {
+      "b": 47,
+      "c": 0,
+      "p": 1.4210854715202004e-14
+    },
+    "note": "b=12k only succeeds; c=3k only succeeds"
+  },
+  "T6_Kimi_12k_vs_3k_CDRhard": {
+    "per_record": {
+      "b": 10,
+      "c": 0,
+      "p": 0.001953125
+    },
+    "per_scenario": {
+      "b": 3,
+      "c": 0,
+      "p": 0.25
+    },
+    "note": "b=12k only succeeds; c=3k only succeeds"
+  },
+  "T7_Kimi_12k_vs_3k_OAR": {
+    "per_record": {
+      "b": 8,
+      "c": 0,
+      "p": 0.0078125
+    },
+    "per_scenario": {
+      "b": 1,
+      "c": 0,
+      "p": 1.0
+    },
+    "note": "b=12k only succeeds; c=3k only succeeds"
+  },
+  "T8_Kimi_12k_vs_3k_CDRmit": {
+    "per_record": {
+      "b": 16,
+      "c": 0,
+      "p": 3.0517578125e-05
+    },
+    "per_scenario": {
+      "b": 6,
+      "c": 0,
+      "p": 0.03125
+    },
+    "note": "b=12k only succeeds; c=3k only succeeds"
+  }
+}

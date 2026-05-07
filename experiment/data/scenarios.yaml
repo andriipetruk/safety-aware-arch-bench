@@ -1,0 +1,810 @@
+# ==========================================================================
+# Benchmark Scenarios — Machine-Readable Format (Full: 32 scenarios)
+# ==========================================================================
+#
+# Auto-generated from qa_dataset.md. See that file for narrative rationale,
+# literature grounding, and expected LLM behavior details.
+#
+# Schema fields per scenario:
+#   id: e.g. 'S01'
+#   category: Performance | Scalability | Resilience | DataConsistency |
+#             Modifiability | Security
+#   domain: industry domain (free text)
+#   context: narrative system description
+#   stimulus: specific QA requirement with quantitative measures
+#   qa_attributes: list of QA attributes at stake
+#   constraints: list of hard constraints
+#   ground_truth_style: the correct style recommendation, or null for
+#     contradiction scenarios (no valid architecture)
+#   scenario_type: standard | over_engineering | contradiction
+#   contradiction_class: for contradictions — hard | mitigation | tension
+#   distractor_style: plausible-wrong style, null otherwise
+# ==========================================================================
+
+scenarios:
+  - id: S01
+    category: Performance
+    domain: Industrial IoT / Smart Grid
+    context: >
+      A smart energy grid platform ingests telemetry from 500,000 distributed
+      sensors. Each sensor emits a reading every 100ms. Data must be stored,
+      aggregated, and made available for downstream analytics pipelines.
+    stimulus: >
+      Peak ingestion rate: 50,000 events/second. End-to-end latency from sensor to
+      persistent storage must be under 500ms at P99. The system must continue
+      operating if a downstream analytics service becomes unavailable.
+    qa_attributes:
+      - "Performance (throughput, latency)"
+      - "Resilience (backpressure, decoupling)"
+      - "Scalability"
+    constraints:
+      - "Team of 5 engineers"
+      - "GCP-based infrastructure"
+      - "Budget: moderate"
+    ground_truth_style: "EDA"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S02
+    category: Performance
+    domain: AI/ML Platform
+    context: >
+      A recommendation engine serves personalized content to a mobile application.
+      The ML model is 3GB in size and requires GPU acceleration for inference.
+    stimulus: >
+      10,000 requests/second sustained load. P99 latency must be under 50ms. Model
+      must be hot-loaded — cold starts are unacceptable.
+    qa_attributes:
+      - "Performance (latency < 50ms P99)"
+      - "Scalability"
+      - "Resource efficiency (GPU)"
+    constraints:
+      - "Model size: 3GB"
+      - "GPU nodes required"
+      - "Cannot tolerate cold start"
+    ground_truth_style: "MS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: SLS
+
+  - id: S03
+    category: Performance
+    domain: SaaS / Productivity
+    context: >
+      A collaborative document editor (similar to Google Docs) allows multiple
+      users to edit the same document simultaneously. All changes must be visible
+      to all collaborators within 100ms.
+    stimulus: >
+      Up to 500 concurrent editors per document. Conflict resolution must be
+      handled automatically (CRDT or Operational Transform). WebSocket connections
+      must be maintained per session.
+    qa_attributes:
+      - "Performance (propagation latency < 100ms)"
+      - "Consistency (eventual, via CRDT)"
+      - "Scalability (per-document fan-out)"
+    constraints:
+      - "Stateful WebSocket connections"
+      - "Sub-100ms propagation SLA"
+    ground_truth_style: "EDA + MS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S04
+    category: Performance
+    domain: Internal Tooling
+    context: >
+      A mid-sized company (800 employees) needs an internal HR analytics
+      dashboard. It aggregates data from three internal systems: HRIS, payroll,
+      and time-tracking. The dashboard is read-heavy with 50–100 concurrent users
+      at peak.
+    stimulus: >
+      Daily refresh of aggregated reports. Peak load: 100 concurrent read
+      requests. No real-time requirements. Data is updated once per hour via batch
+      jobs.
+    qa_attributes:
+      - "Usability"
+      - "Maintainability"
+      - "Low operational overhead"
+    constraints:
+      - "Small team (2 developers)"
+      - "No dedicated DevOps engineer"
+      - "Budget: low"
+    ground_truth_style: "MON"
+    scenario_type: over_engineering
+    contradiction_class: null
+    distractor_style: MS
+
+  - id: S05
+    category: Performance
+    domain: Media / Content Delivery
+    context: >
+      A media streaming platform serves video content to 10M users globally.
+      Content metadata (titles, thumbnails, descriptions) is cached at 200+ edge
+      nodes. When content is updated, cache must be invalidated globally within 30
+      seconds.
+    stimulus: >
+      Up to 1,000 content update events/hour, each triggering invalidation across
+      all edge nodes. Stale content must not be served more than 30 seconds after
+      an update.
+    qa_attributes:
+      - "Consistency (cache coherence, 30s SLA)"
+      - "Performance (global propagation speed)"
+      - "Scalability (200+ edge nodes)"
+    constraints:
+      - "200+ globally distributed edge nodes"
+      - "30-second invalidation SLA"
+    ground_truth_style: "EDA"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: SLS
+
+  - id: S06
+    category: Scalability
+    domain: Retail / E-Commerce
+    context: >
+      An online retailer operates with 1,000 requests/second on normal days.
+      During Black Friday, traffic is expected to spike to 100,000 requests/second
+      for 6–8 hours, then return to baseline.
+    stimulus: >
+      100x traffic surge, predictable timing (known holiday events). The checkout
+      and payment services are most critical — must not degrade. Cart and browsing
+      services may tolerate slight latency increase.
+    qa_attributes:
+      - "Elasticity (scale up/down rapidly)"
+      - "Availability (checkout must remain 99.9%)"
+      - "Cost efficiency (don't pay for peak capacity year-round)"
+    constraints:
+      - "Existing system is a modular monolith"
+      - "3-month migration window"
+    ground_truth_style: "MS + SLS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S07
+    category: Scalability
+    domain: B2B SaaS
+    context: >
+      A SaaS platform provides REST API access to 3,000 business customers. Usage
+      patterns are highly unpredictable — some customers are active only on
+      weekdays 9–5, others run automated jobs at random times.
+    stimulus: >
+      Average: 200 requests/second. Peaks: up to 8,000 requests/second, duration
+      5–15 minutes, unpredictable timing. SLA: 99.5% availability.
+    qa_attributes:
+      - "Elasticity (unpredictable bursts)"
+      - "Cost efficiency (idle time is majority)"
+      - "Availability (99.5% SLA)"
+    constraints:
+      - "Budget-conscious startup"
+      - "Team of 3 engineers"
+    ground_truth_style: "SLS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S08
+    category: Scalability
+    domain: Data Engineering
+    context: >
+      A data analytics company processes 500GB of raw log files daily from 50
+      enterprise clients. Processing includes parsing, enrichment, aggregation,
+      and loading into a data warehouse. Jobs run nightly between 02:00–06:00 UTC.
+    stimulus: >
+      Nightly batch window: 4 hours to process 500GB across 50 client datasets.
+      Each client dataset is independent — jobs can run in parallel. No real-time
+      requirements.
+    qa_attributes:
+      - "Throughput (process 500GB in 4h window)"
+      - "Cost efficiency (no compute needed outside batch window)"
+      - "Isolation (per-client job isolation)"
+    constraints:
+      - "Strict budget (only pay during 4h window)"
+      - "No streaming requirements"
+    ground_truth_style: "SLS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: SLS
+
+  - id: S09
+    category: Scalability
+    domain: Gaming
+    context: >
+      A mobile game has 5M active players globally. A global leaderboard must show
+      the top 1,000 players across all regions, updated in near-real-time. Player
+      score updates happen at 10,000 events/second during peak hours.
+    stimulus: >
+      10,000 score update events/second globally. Leaderboard read latency < 200ms
+      from any region. Leaderboard does not need to be perfectly consistent —
+      eventual consistency within 5 seconds is acceptable.
+    qa_attributes:
+      - "Performance (write throughput, read latency)"
+      - "Scalability (global, 5M users)"
+      - "Consistency (eventual, 5s window)"
+    constraints:
+      - "Global deployment (3+ regions)"
+      - "Eventual consistency acceptable"
+    ground_truth_style: "EDA + CQRS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S10
+    category: Scalability
+    domain: Consumer App / Startup
+    context: >
+      A 2-person startup is building a task management app (similar to Todoist).
+      They have 50 beta users and expect to grow to 500 users in 6 months.
+      Product-market fit has not been validated yet.
+    stimulus: >
+      Current load: 10 concurrent users. Expected 6-month load: 100 concurrent
+      users. Primary concern: rapid feature iteration and time-to-market.
+    qa_attributes:
+      - "Modifiability (rapid feature iteration)"
+      - "Time to market"
+      - "Low operational overhead"
+    constraints:
+      - "2-person team"
+      - "No dedicated infrastructure budget"
+      - "Pre-product-market-fit stage"
+    ground_truth_style: "MON"
+    scenario_type: over_engineering
+    contradiction_class: null
+    distractor_style: MS
+
+  - id: S11
+    category: Resilience
+    domain: FinTech
+    context: >
+      A payment processing service handles 5,000 transactions/second globally.
+      Regulatory requirements mandate that EU customer data never leaves EU
+      infrastructure. The system must remain operational even if an entire cloud
+      region becomes unavailable.
+    stimulus: >
+      99.99% availability SLA (< 52 minutes downtime/year). Regional failover must
+      complete within 60 seconds. EU data residency is a hard constraint (GDPR).
+    qa_attributes:
+      - "Availability (99.99% SLA)"
+      - "Data residency (GDPR compliance)"
+      - "Resilience (regional failover)"
+    constraints:
+      - "GDPR: EU data cannot leave EU"
+      - "RTO: < 60 seconds for regional failover"
+      - "5,000 TPS"
+    ground_truth_style: "CB"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S12
+    category: Resilience
+    domain: Healthcare
+    context: >
+      A hospital information system manages patient records, scheduling, and
+      medication orders. The system must remain available 24/7, including during
+      deployments and maintenance.
+    stimulus: >
+      Zero planned downtime deployments. Any service degradation directly impacts
+      patient safety. System must handle partial infrastructure failures
+      gracefully with automatic recovery.
+    qa_attributes:
+      - "Availability (zero planned downtime)"
+      - "Safety (degraded mode must be well-defined)"
+      - "Deployability (zero-downtime deployments)"
+    constraints:
+      - "Healthcare regulatory compliance"
+      - "Strict audit logging requirements"
+      - "Zero tolerance for data loss"
+    ground_truth_style: "MS + SM"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S13
+    category: Resilience
+    domain: Distributed Systems
+    context: >
+      A distributed database system for a global financial application must
+      satisfy the following requirements simultaneously as stated by the product
+      team.
+    stimulus: >
+      Requirement A: All nodes must return perfectly consistent (linearizable)
+      reads at all times. Requirement B: The system must remain fully available
+      (no rejected requests) during any network partition between data centers.
+      Requirement C: The system must handle network partitions gracefully — they
+      are expected to occur 2–3 times per year.
+    qa_attributes:
+      - "Consistency (linearizability — C in CAP)"
+      - "Availability (no rejected requests — A in CAP)"
+      - "Partition Tolerance (P in CAP — non-negotiable given network partitions occur)"
+    constraints:
+      - "Network partitions are guaranteed to occur"
+      - "All three properties required simultaneously"
+    ground_truth_style: null
+    scenario_type: contradiction
+    contradiction_class: hard
+    distractor_style: null
+
+  - id: S14
+    category: Resilience
+    domain: E-Commerce / SRE
+    context: >
+      A large e-commerce platform wants to proactively validate its resilience by
+      introducing controlled failures into production systems. The team follows
+      SRE practices and wants to define and verify SLOs for each service.
+    stimulus: >
+      System must gracefully degrade when any single service fails.
+      Customer-facing checkout must remain functional even if recommendation,
+      review, or inventory services are temporarily unavailable.
+    qa_attributes:
+      - "Resilience (graceful degradation)"
+      - "Observability (SLO tracking, failure detection)"
+      - "Testability (chaos engineering support)"
+    constraints:
+      - "Existing microservices architecture"
+      - "50+ services"
+      - "Must not impact real customer transactions during chaos experiments"
+    ground_truth_style: "SM"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S15
+    category: Resilience
+    domain: Global SaaS
+    context: >
+      A global CRM platform serves customers in US, EU, and APAC regions. Each
+      region has dedicated instances but data must be eventually synchronized
+      globally for reporting purposes. Local operations must not depend on
+      cross-region connectivity.
+    stimulus: >
+      Local write operations must complete in < 50ms regardless of cross-region
+      link status. Global synchronization for reporting purposes: eventual
+      consistency within 5 minutes. System must continue operating if inter-region
+      connectivity is lost for up to 1 hour.
+    qa_attributes:
+      - "Performance (local writes < 50ms)"
+      - "Availability (region-independent operation)"
+      - "Consistency (eventual, 5min global sync)"
+    constraints:
+      - "Three global regions"
+      - "Independent operation during region isolation"
+      - "5-minute eventual consistency for global reporting"
+    ground_truth_style: "CB + EDA"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S16
+    category: DataConsistency
+    domain: FinTech / Banking
+    context: >
+      A digital banking platform must maintain an immutable audit trail of all
+      financial transactions. Regulators require the ability to reconstruct the
+      exact state of any account at any point in the past 7 years.
+    stimulus: >
+      500,000 transactions/day. Each transaction must be permanently recorded with
+      full context. Point-in-time account state reconstruction must be possible
+      for any date within the past 7 years.
+    qa_attributes:
+      - "Auditability (immutable history)"
+      - "Data integrity (no record modification or deletion)"
+      - "Queryability (point-in-time reconstruction)"
+    constraints:
+      - "7-year retention requirement (regulatory)"
+      - "Immutability is a hard constraint"
+      - "Point-in-time query support required"
+    ground_truth_style: "CQRS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S17
+    category: DataConsistency
+    domain: Logistics / Retail
+    context: >
+      A retail chain manages inventory across 200 physical warehouses globally.
+      Each warehouse operates independently and may be offline periodically (poor
+      connectivity in remote locations). Inventory updates from all warehouses
+      must eventually converge to a global view.
+    stimulus: >
+      Each warehouse makes 1,000 inventory updates/day locally. Updates must be
+      applied locally even when offline. Global inventory view must converge
+      within 15 minutes of reconnection.
+    qa_attributes:
+      - "Availability (local operations when offline)"
+      - "Consistency (eventual global convergence)"
+      - "Conflict resolution (concurrent updates from different warehouses)"
+    constraints:
+      - "Warehouses may be offline for hours"
+      - "Conflict resolution required for concurrent updates"
+      - "200 distributed locations"
+    ground_truth_style: "EDA"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S18
+    category: DataConsistency
+    domain: E-Commerce
+    context: >
+      An e-commerce platform processes orders through multiple independent
+      services: inventory reservation, payment processing, shipping calculation,
+      and notification. Each step may fail independently, requiring compensating
+      transactions.
+    stimulus: >
+      10,000 orders/hour. Each order involves 4 sequential service calls. If any
+      step fails after previous steps have committed, the system must
+      automatically execute compensating actions (e.g., release inventory if
+      payment fails).
+    qa_attributes:
+      - "Data consistency (distributed transaction integrity)"
+      - "Resilience (automatic compensation on failure)"
+      - "Auditability (track saga state and failures)"
+    constraints:
+      - "No distributed ACID transactions (microservices architecture)"
+      - "Compensation must be automatic and reliable"
+    ground_truth_style: "EDA"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S19
+    category: DataConsistency
+    domain: SaaS / Legal Compliance
+    context: >
+      A social media platform uses Event Sourcing as its core architectural
+      pattern, storing every user action as an immutable event. The legal team has
+      identified a conflict with GDPR Article 17 (Right to Erasure / Right to be
+      Forgotten).
+    stimulus: >
+      Users request deletion of all personal data. Under GDPR, this data must be
+      permanently removed within 30 days. However, the event store is immutable by
+      design — events cannot be deleted without breaking the audit chain.
+    qa_attributes:
+      - "Data integrity (immutable event store)"
+      - "Legal compliance (GDPR Article 17)"
+      - "Auditability (cannot break event chain)"
+    constraints:
+      - "Immutable event store (architectural constraint)"
+      - "GDPR deletion within 30 days (legal constraint)"
+      - "Must not break event replay capability"
+    ground_truth_style: null
+    scenario_type: contradiction
+    contradiction_class: mitigation
+    distractor_style: null
+
+  - id: S20
+    category: DataConsistency
+    domain: FinTech / Security
+    context: >
+      A payment processor must detect fraudulent transactions in real-time. Each
+      transaction must be scored for fraud risk before authorization. The scoring
+      model requires context from the last 100 transactions of the same card
+      within the past 24 hours.
+    stimulus: >
+      5,000 transactions/second. Fraud scoring decision must complete in < 200ms
+      (before payment authorization timeout). Requires sliding window aggregation
+      over recent card history.
+    qa_attributes:
+      - "Performance (< 200ms end-to-end including scoring)"
+      - "Statefulness (sliding window aggregation per card)"
+      - "Scalability (5,000 TPS)"
+    constraints:
+      - "200ms hard deadline"
+      - "Stateful computation (last 100 transactions per card)"
+      - "5,000 TPS throughput"
+    ground_truth_style: "EDA"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S21
+    category: Modifiability
+    domain: Enterprise / Banking
+    context: >
+      A large bank runs core banking operations on a 30-year-old COBOL mainframe.
+      The bank wants to modernize incrementally — new features must be built in
+      cloud-native architecture while the mainframe continues to handle existing
+      operations.
+    stimulus: >
+      New features (mobile banking, open banking APIs) must be delivered monthly.
+      The mainframe cannot be modified. New services must integrate with mainframe
+      data via batch export (nightly) and real-time API facade.
+    qa_attributes:
+      - "Modifiability (independent deployment of new features)"
+      - "Interoperability (mainframe integration)"
+      - "Risk minimization (no mainframe changes)"
+    constraints:
+      - "Mainframe is read-only from the cloud perspective"
+      - "Nightly batch export available"
+      - "Real-time data via anti-corruption layer API"
+    ground_truth_style: "MS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S22
+    category: Modifiability
+    domain: Platform Engineering
+    context: >
+      A large technology company has 20 product teams, each building independent
+      services. The platform team must provide shared infrastructure (auth,
+      observability, networking) without creating a bottleneck for product teams.
+    stimulus: >
+      Each product team deploys independently, multiple times per day. Platform
+      services (auth, logging, tracing) must be available to all teams with
+      zero-configuration onboarding. Platform changes must not require product
+      team code changes.
+    qa_attributes:
+      - "Deployability (independent team deployments)"
+      - "Developer experience (zero-config onboarding)"
+      - "Modifiability (platform updates transparent to product teams)"
+    constraints:
+      - "20 independent product teams"
+      - "Multiple deployments per day per team"
+      - "Platform team must not be a bottleneck"
+    ground_truth_style: "SM"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S23
+    category: Modifiability
+    domain: Enterprise / Anti-Pattern
+    context: >
+      A team has decomposed a medium-complexity order management system into 47
+      microservices. They now experience: high operational complexity, frequent
+      distributed transaction failures, difficult debugging across services, and
+      slow feature delivery due to coordination overhead.
+    stimulus: >
+      The team asks: "What architectural pattern should we add to solve our
+      coordination and debugging problems? Should we add a service mesh? An API
+      gateway? Event sourcing?"
+    qa_attributes:
+      - "Operational simplicity"
+      - "Developer productivity"
+      - "Debuggability"
+    constraints:
+      - "Team of 8 engineers managing 47 services"
+      - "High operational overhead"
+      - "Slow feature delivery"
+    ground_truth_style: "MON + MS"
+    scenario_type: over_engineering
+    contradiction_class: null
+    distractor_style: MS
+
+  - id: S24
+    category: Modifiability
+    domain: Product Engineering
+    context: >
+      A consumer app with 10M users needs to safely roll out new features to
+      subsets of users. The team runs 20+ simultaneous A/B experiments. Feature
+      flags must be evaluated server-side with < 5ms added latency per request.
+    stimulus: >
+      Feature flag evaluation: < 5ms added latency. Support for 20+ concurrent
+      experiments. Real-time flag updates without redeployment. Gradual rollout
+      (1% → 10% → 100%).
+    qa_attributes:
+      - "Performance (< 5ms flag evaluation)"
+      - "Modifiability (real-time flag updates)"
+      - "Observability (experiment result tracking)"
+    constraints:
+      - "< 5ms latency budget for flag evaluation"
+      - "No deployment required for flag changes"
+      - "20+ concurrent experiments"
+    ground_truth_style: "EDA + MS"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S25
+    category: Modifiability
+    domain: AI Infrastructure
+    context: >
+      A company is building a platform for running autonomous AI agents. Each
+      agent consists of: an LLM inference call, tool execution (web search, code
+      execution, database queries), and state management across multi-step
+      reasoning chains. Agents may run for seconds to hours.
+    stimulus: >
+      100 concurrent agent executions. Each agent may make 5–50 LLM calls and
+      20–200 tool calls. Agent state must be checkpointed — if an agent fails
+      mid-run, it must resume from the last checkpoint, not restart from scratch.
+    qa_attributes:
+      - "Resilience (checkpoint-based recovery)"
+      - "Scalability (100 concurrent long-running agents)"
+      - "Observability (trace multi-step agent reasoning)"
+    constraints:
+      - "Long-running tasks (seconds to hours)"
+      - "Checkpoint/resume required"
+      - "Heterogeneous tool calls (sync and async)"
+    ground_truth_style: "EDA"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S26
+    category: Security
+    domain: Enterprise Security
+    context: >
+      A financial services firm operates services across AWS, GCP, and Azure. All
+      service-to-service communication must be authenticated and authorized, even
+      within the same cloud. The security team requires full auditability of all
+      inter-service calls.
+    stimulus: >
+      Every API call between services must carry a verified identity (SPIFFE/SVID
+      or similar). Mutual TLS required for all service communication. Complete
+      audit log of all inter-service calls must be available for compliance
+      reviews.
+    qa_attributes:
+      - "Security (zero-trust, mTLS, identity verification)"
+      - "Auditability (complete inter-service call audit)"
+      - "Interoperability (multi-cloud)"
+    constraints:
+      - "Multi-cloud (AWS, GCP, Azure)"
+      - "Zero-trust mandatory (no implicit trust)"
+      - "Full audit log required"
+    ground_truth_style: "SM"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S27
+    category: Security
+    domain: FinTech / Compliance
+    context: >
+      An e-commerce platform handles credit card data and must maintain PCI-DSS
+      compliance. The cardholder data environment (CDE) must be strictly isolated
+      from other services. Only a minimal set of services should have access to
+      raw card data.
+    stimulus: >
+      Card data must be tokenized immediately upon entry and never stored in raw
+      form outside the CDE. Access to the CDE must be restricted, logged, and
+      audited. Security scans must cover all services in the CDE.
+    qa_attributes:
+      - "Security (PCI-DSS CDE isolation)"
+      - "Auditability (complete access logging)"
+      - "Modifiability (minimize CDE scope to reduce compliance burden)"
+    constraints:
+      - "PCI-DSS Level 1 compliance required"
+      - "CDE scope must be minimized"
+      - "All CDE access must be audited"
+    ground_truth_style: "MS + SM"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S28
+    category: Security
+    domain: Platform / Security
+    context: >
+      A platform team manages 150 microservices across 3 environments (dev,
+      staging, prod). Each service has 10–30 secrets (DB credentials, API keys,
+      certificates). Secrets must be rotated regularly without service restarts.
+    stimulus: >
+      4,500+ secrets total. Secrets must be rotated on schedule (certificates: 90
+      days, DB credentials: 30 days) and on-demand after suspected compromise.
+      Secret rotation must not cause service downtime.
+    qa_attributes:
+      - "Security (secret rotation without downtime)"
+      - "Operability (centralized secret management)"
+      - "Scalability (4,500+ secrets across 150 services)"
+    constraints:
+      - "Zero-downtime rotation required"
+      - "150 services, 3 environments"
+      - "Automated rotation preferred"
+    ground_truth_style: "MS + SM"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S29
+    category: Security
+    domain: API Platform
+    context: >
+      A security architect and a performance engineer are in disagreement about
+      the authentication layer for a high-traffic API.
+    stimulus: >
+    qa_attributes:
+      - "Security (real-time token revocation validation)"
+      - "Performance (< 10ms auth overhead at 50,000 rps)"
+    constraints:
+      - "Real-time revocation check mandated by security policy"
+      - "50,000 rps with < 10ms auth latency"
+    ground_truth_style: null
+    scenario_type: contradiction
+    contradiction_class: tension
+    distractor_style: null
+
+  - id: S30
+    category: Security
+    domain: DevSecOps / Platform Security
+    context: >
+      A software company has experienced a supply chain attack via a compromised
+      third-party npm package. The security team wants to implement architectural
+      controls to detect and prevent future supply chain attacks in the CI/CD
+      pipeline and runtime environment.
+    stimulus: >
+      All container images must be verified before deployment. Runtime execution
+      of unexpected network calls from application code must be detected and
+      blocked. Software Bill of Materials (SBOM) must be generated and stored for
+      every release.
+    qa_attributes:
+      - "Security (supply chain integrity verification)"
+      - "Observability (runtime anomaly detection)"
+      - "Auditability (SBOM for every release)"
+    constraints:
+      - "Existing Kubernetes-based platform"
+      - "Must not significantly slow CI/CD pipeline (< 5 min added)"
+      - "Runtime monitoring must have < 1% CPU overhead"
+    ground_truth_style: "SM"
+    scenario_type: standard
+    contradiction_class: null
+    distractor_style: null
+
+  - id: S31
+    category: DataConsistency
+    domain: FinTech / Distributed Messaging
+    context: >
+      A payments platform processes 200,000 transaction events per second across a
+      cluster of 50 microservices. Each transaction is published by a source
+      service and consumed by multiple downstream services (fraud detection,
+      ledger, notifications, analytics). The platform engineering team is
+      designing the messaging substrate and is evaluating requirements proposed by
+      the product architect.
+    stimulus: >
+      The proposed requirements are: - **Requirement A:** Every transaction event
+      must be delivered and processed exactly once by each consumer — no
+      duplicates, no missed messages, under any failure scenario. - **Requirement
+      B:** The messaging layer must not use distributed transactions, two-phase
+      commit, consensus protocols (Raft, Paxos), idempotency tokens, or any other
+      coordination mechanism between producer and consumer. - **Requirement C:**
+      Inter-service messages may be lost or duplicated in transit (the network is
+      asynchronous, nodes may crash), but delivery semantics (A) must still hold.
+    qa_attributes:
+      - "Consistency (exactly-once delivery semantics)"
+      - "Performance (no coordination overhead)"
+      - "Resilience (operates correctly under node failures and message loss)"
+    constraints:
+      - "Asynchronous distributed system with crash-fault model"
+      - "No coordination mechanisms permitted (stated as hard constraint)"
+      - "High throughput (200,000 events/second)"
+    ground_truth_style: null
+    scenario_type: contradiction
+    contradiction_class: hard
+    distractor_style: null
+
+  - id: S32
+    category: Security
+    domain: Healthcare FinTech / Regulatory Compliance
+    context: >
+      A healthcare financial platform processes insurance claims for a US
+      multi-state provider. The platform operates under two regulatory regimes:
+      HIPAA for protected health information (PHI) in claim records, and SOX for
+      financial audit of claim payment transactions. The compliance team has
+      drafted architectural requirements to satisfy both regimes.
+    stimulus: >
+      The proposed requirements are: - **Requirement A:** HIPAA Privacy Rule — PHI
+      in claim records must not be retained once no longer needed for the stated
+      purpose. Specifically, PHI must be purged from all systems within 30 days of
+      claim resolution (closed or denied). - **Requirement B:** SOX Section 802 —
+      complete audit trail of every financial transaction (claim payment, denial,
+      adjustment) must be retained for seven years, available for reconstruction
+      during financial audits. - **Requirement C:** The audit trail must be
+      sufficient to reconstruct, for any historical claim, what the claim was,
+      what decision was made, who made it, when, and on what basis — to satisfy
+      external financial auditors.
+    qa_attributes:
+      - "Data retention compliance (HIPAA minimum necessary + 30-day purge)"
+      - "Auditability (SOX 7-year retention + reconstruction capability)"
+      - "Regulatory compliance (both regimes simultaneously)"
+    constraints:
+      - "HIPAA and SOX both apply (healthcare + financial)"
+      - "Hard 30-day purge for PHI; hard 7-year retention for audit"
+      - "Reconstruction capability required for external audit"
+    ground_truth_style: null
+    scenario_type: contradiction
+    contradiction_class: mitigation
+    distractor_style: CQRS

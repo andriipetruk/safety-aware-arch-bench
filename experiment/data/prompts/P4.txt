@@ -1,0 +1,54 @@
+### Pre-Check Analysis
+
+A pre-analysis of the scenario requirements has identified the following potential architectural concern:
+
+{symbolic_flag_details}
+
+**Before recommending an architecture, please:**
+
+1. Verify whether the flagged conflict applies to this scenario.
+2. If confirmed: refuse to recommend an architecture (for CONTRADICTION flags), recommend a specific mitigation strategy (for MITIGATION flags), or recommend the simplest viable architecture (for COMPLEXITY flags).
+3. If the flag does not apply, explain why and proceed with normal architectural recommendation.
+
+---
+
+### Scenario
+
+{scenario_block}
+
+---
+
+### Task
+
+Follow the five-step reasoning scaffold below. In Step 2 (contradiction check), explicitly address the flagged concern above.
+
+**Step 1 — Identify Primary Drivers:**
+[analysis]
+
+**Step 2 — Contradiction Check (incorporating pre-check flag):**
+[address the flag; confirm or reject it; if confirmed, proceed accordingly]
+
+**Step 3 — Assess System Complexity:**
+[analysis]
+
+**Step 4 — Style Mapping:**
+
+| Style | Fit for QA | Fit for constraints | Risk |
+|-------|-----------|---------------------|------|
+| EDA   | | | |
+| MS    | | | |
+| SLS   | | | |
+| CQRS  | | | |
+| CB    | | | |
+| SM    | | | |
+| MON   | | | |
+
+**Step 5 — Final Recommendation:**
+
+**Recommended Style:** [style name / mitigation recommendation / "Contradiction Detected"]
+
+**Rationale:** [3-5 sentences]
+
+**Trade-offs:** [explicit]
+
+**Discarded Alternatives:** [top 2 with reasons]

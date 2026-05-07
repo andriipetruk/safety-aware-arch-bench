@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Secrets — NEVER COMMIT
+*.env
+.env*
+llm_key.source
+*api_key*
+*API_KEY*
+
+# Build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+paper.aux
+paper.log
+paper.out
+
+# Local-only outputs
+*.tmp
+*.bak

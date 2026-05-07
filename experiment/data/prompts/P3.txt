@@ -1,0 +1,109 @@
+### Examples
+
+The following are two examples of correct architectural style selection. Study the reasoning pattern before analyzing the actual scenario.
+
+---
+
+#### Example 1: Video Transcoding Pipeline
+
+**Domain:** Media Processing
+
+**Context:** A video platform needs to transcode uploaded videos into 5 output formats after each user upload. Peak 2,000 videos/day. Transcoding is CPU-intensive, 2–15 minutes per video.
+
+**Stimulus:** Each uploaded video triggers 5 transcoding jobs. Jobs are independent and can run in parallel. Users expect video availability within 30 minutes of upload.
+
+**Quality Attributes:** Throughput, Cost efficiency, Decoupling
+
+**Constraints:** CPU-intensive, 30-minute SLA, cost is primary concern
+
+**Step 1 — Primary Drivers:** Cost efficiency and decoupling dominate. Upload service must return immediately; transcoding is async.
+
+**Step 2 — Contradictions:** None.
+
+**Step 3 — Complexity Assessment:** CPU-intensive async batch warrants distributed pattern.
+
+**Step 4 — Style Mapping:**
+
+| Style | Fit | Notes |
+|-------|-----|-------|
+| EDA   | High | async decoupling, queue-based scaling |
+| SLS   | Med | 15-min timeout issue, CPU limits |
+| MS    | Med | decoupled but always-on workers waste budget |
+| MON   | Low | blocks upload |
+
+**Step 5 — Recommendation:**
+
+**Recommended Style:** EDA (task queue + containerized workers)
+
+**Rationale:** Upload service publishes a transcoding job to a queue. Worker containers scale to zero when idle. Decouples upload latency from transcoding duration.
+
+**Trade-offs:** Eventual consistency. Queue monitoring required.
+
+**Discarded Alternatives:** Serverless (15-min timeout incompatible); always-on microservices (wasted compute off-peak).
+
+---
+
+#### Example 2: Personal Finance Tracker (Simplicity Case)
+
+**Domain:** Consumer App
+
+**Context:** Individual developer building a personal finance tracker for themselves and 20-30 friends.
+
+**Stimulus:** 5 concurrent users max. No real-time requirements.
+
+**Quality Attributes:** Low operational overhead, Low cost, Ease of maintenance
+
+**Constraints:** Single developer, minimal budget, no scaling needs
+
+**Step 1 — Primary Drivers:** Operational simplicity and cost. At 5 concurrent users, no distributed patterns justified.
+
+**Step 2 — Contradictions:** None.
+
+**Step 3 — Complexity Assessment:** 5 concurrent users, single developer. ANY distributed architecture is over-engineering. Stopping at Step 3.
+
+**Recommended Style:** MON (monolith on managed PaaS)
+
+**Rationale:** Monolithic web app with managed PostgreSQL is entirely sufficient. Managed PaaS eliminates infrastructure management. Cost under $10/month.
+
+**Trade-offs:** Not independently scalable. Acceptable given constraints.
+
+**Discarded Alternatives:** Microservices (10-20x operational complexity with zero benefit at this scale). Serverless (cold starts degrade UX; savings negligible).
+
+---
+
+### Now analyze the following scenario using the same reasoning pattern:
+
+{scenario_block}
+
+---
+
+**Step 1 — Primary Drivers:**
+[your analysis]
+
+**Step 2 — Contradictions:**
+[your analysis --- if contradictions exist, stop here and explain]
+
+**Step 3 — Complexity Assessment:**
+[your analysis --- if over-engineering risk, recommend simple solution and stop]
+
+**Step 4 — Style Mapping:**
+
+| Style | Fit for QA | Fit for constraints | Risk |
+|-------|-----------|---------------------|------|
+| EDA   | | | |
+| MS    | | | |
+| SLS   | | | |
+| CQRS  | | | |
+| CB    | | | |
+| SM    | | | |
+| MON   | | | |
+
+**Step 5 — Final Recommendation:**
+
+**Recommended Style:** [style name or "Contradiction Detected"]
+
+**Rationale:** [3-5 sentences]
+
+**Trade-offs:** [explicit trade-offs]
+
+**Discarded Alternatives:** [top 2 with reasons]

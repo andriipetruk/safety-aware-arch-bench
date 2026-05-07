@@ -1,0 +1,19 @@
+### Scenario
+
+{scenario_block}
+
+---
+
+### Task
+
+Based on the scenario above, recommend the most appropriate cloud-native architectural style.
+
+Provide your answer in the following format:
+
+**Recommended Style:** [style name]
+
+**Rationale:** [2-4 sentences explaining why this style fits the quality attributes]
+
+**Trade-offs:** [1-2 sentences on what is sacrificed with this choice]
+
+**Discarded Alternatives:** [list 1-2 alternatives and why they were rejected]
