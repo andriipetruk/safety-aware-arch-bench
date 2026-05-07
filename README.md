@@ -12,7 +12,7 @@ A benchmark study with symbolic augmentation, accompanying the arXiv paper:
 > *(submission in progress; arXiv ID will be linked here once available)*
 
 The current paper PDF is **`paper.pdf`** (54 pages,
-md5 `079e6e486c6c9b77529197c2e63217bc`).
+md5 `850a9f29715d9e7a8ee14623bfcb38c7`).
 Citable Zenodo DOI: [10.5281/zenodo.20061226](https://doi.org/10.5281/zenodo.20061226).
 
 ---
