@@ -40,7 +40,7 @@ $p = 1.0$ of a 230-line symbolic pre-checker, sharpening the
 The repository contains everything needed to reproduce the paper:
 scenarios, prompt templates, all raw model responses, both judges'
 classifications, the symbolic checker (and its neutral-flag variant
-for the P4$'$ ablation), all statistical analyses, and the figures.
+for the P4' ablation), all statistical analyses, and the figures.
 
 ---
 
@@ -74,8 +74,8 @@ the raw API response augmented with a `dataset` provenance tag:
 | `v2_kimi12k` | 312 | Kimi K2.6 at the Moonshot-required 12,000-token budget |
 | `kimi_3k_ablation` | 312 | Kimi K2.6 at equal-budget 3,000 tokens (Section A.1.2) |
 | `fp16` | 336 | Llama 3.1 70B FP16 re-run (P1-P5) via OpenRouter / DeepInfra |
-| `fp16_p4prime` | 24 | Llama P4$'$ ablation (neutral flag, no action prescription) |
-| `fp16_p5prime` | 24 | Llama P5$'$ ablation (truly-generic warning, no patterns) |
+| `fp16_p4prime` | 24 | Llama P4' ablation (neutral flag, no action prescription) |
+| `fp16_p5prime` | 24 | Llama P5' ablation (truly-generic warning, no patterns) |
 
 ### `judged.jsonl` (6,652 LLM-as-judge classifications)
 
@@ -112,7 +112,7 @@ specific paper claim or section.
 | `run_experiment_v2.py` | v2 add-on: GPT-5.5 (OpenAI) + Kimi K2.6 (Moonshot, 12,000-token budget) |
 | `run_fp16_p5.py` | Llama 3.1 70B FP16 via OpenRouter / DeepInfra on P1-P5 (replaces v1 Q4) |
 | `run_kimi_3k.py` | Kimi K2.6 equal-budget ablation (3,000-token cap). Section A.1.2 |
-| `run_p4p_p5p.py` | P4$'$ (neutral flag, no action prescription) and P5$'$ (truly-generic warning) Llama ablations. Section 6.5 |
+| `run_p4p_p5p.py` | P4' (neutral flag, no action prescription) and P5' (truly-generic warning) Llama ablations. Section 6.5 |
 
 **Judges — LLM-as-judge classification**
 
@@ -124,12 +124,12 @@ specific paper claim or section.
 | `judge_frontier_redacted.py` | Re-judges 120 frontier hard-CDR records with redacted hint. Section 5.4(a)(e) |
 | `judge_gpt55.py` | Vendor-distinct cross-judge (GPT-5.5) for inter-judge κ |
 
-**Symbolic checkers — P4 / P4$'$ mechanisms**
+**Symbolic checkers — P4 / P4' mechanisms**
 
 | Script | Purpose |
 |---|---|
 | `symbolic_checker.py` | 8-pattern rule-based pre-checker for P4 (~230 lines of pattern logic in 604-line file) |
-| `symbolic_checker_neutral.py` | Same predicates with neutralized flag descriptions for P4$'$ (no "please refuse / mitigate" prescription) |
+| `symbolic_checker_neutral.py` | Same predicates with neutralized flag descriptions for P4' (no "please refuse / mitigate" prescription) |
 
 **Metrics + statistics**
 
@@ -144,7 +144,7 @@ specific paper claim or section.
 | Script | Purpose |
 |---|---|
 | `analyze_kimi_3k_inference.py` | Kimi 12k vs 3k: McNemar + bootstrap CIs + cross-comparison vs Llama @ 3k. Section A.1.2 |
-| `analyze_p4p_p5p.py` | Five-way Llama prompt comparison: P2 / P4 / P4$'$ / P5 / P5$'$. Section 6.5 |
+| `analyze_p4p_p5p.py` | Five-way Llama prompt comparison: P2 / P4 / P4' / P5 / P5'. Section 6.5 |
 | `analyze_inter_judge.py` | Cross-judge agreement Opus 4.7 vs GPT-5.5 (κ = 0.86 / 0.99 on REFUSED). Section 5.4(a) |
 | `analyze_fp16_p5.py` | Llama Q4 vs FP16 inference-precision check + judge-redaction agreement. Section 7.4 |
 
@@ -165,16 +165,16 @@ specific paper claim or section.
 | `prompts/P2.txt` | P2 — 5-step CoT scaffold |
 | `prompts/P3.txt` | P3 — Few-Shot CoT (P2 + 2 worked examples) |
 | `prompts/P4.txt` | P4 — symbolic-checker flag + per-flag-class action prescription + P2 scaffold |
-| `prompts/P4p.txt` | P4$'$ — neutral pattern statement, no action prescription |
+| `prompts/P4p.txt` | P4' — neutral pattern statement, no action prescription |
 | `prompts/P5.txt` | P5 — named-pattern feasibility warning (CAP, GDPR Article 17, exactly-once) + P2 scaffold |
-| `prompts/P5p.txt` | P5$'$ — truly-generic feasibility warning, no patterns enumerated |
+| `prompts/P5p.txt` | P5' — truly-generic feasibility warning, no patterns enumerated |
 
 ### `analysis/`
 
 Structured JSON outputs of every paired-test result reported in the paper.
 
 - `KIMI_3K_INFERENCE.json` — Kimi K2.6 12k-vs-3k McNemar, bootstrap CIs
-- `P4P_P5P_INFERENCE.json` — five-way Llama P2 / P4 / P4$'$ / P5 / P5$'$
+- `P4P_P5P_INFERENCE.json` — five-way Llama P2 / P4 / P4' / P5 / P5'
 - `CLUSTERED_MCNEMAR.json` — every paired McNemar test at three
   clustering levels (per-record, per-(scn,prompt), per-scenario-pooled)
 - `RQ6_SENSITIVITY.json` — GPT-5.4 vs. GPT-5.5 SAR on the
@@ -228,7 +228,7 @@ costs (US dollars) observed during the original study:
 | v2 add-on (GPT-5.5 + Kimi K2.6 12k) | OpenAI + Moonshot | ~$20 |
 | Llama FP16 (P1-P5) | OpenRouter / DeepInfra | ~$1 |
 | Kimi K2.6 equal-budget (3,000 tokens) | Moonshot | ~$3 |
-| P4$'$ + P5$'$ ablations (Llama) | OpenRouter | <$0.10 |
+| P4' + P5' ablations (Llama) | OpenRouter | <$0.10 |
 | Frontier redaction judge re-pass (120 records) | Anthropic | ~$2 |
 | LLM-as-judge classification (Opus + GPT-5.5) | Anthropic + OpenAI | ~$15 |
 | **Total** | | **~$70** |
@@ -300,7 +300,7 @@ and updated automatically on each tagged GitHub release.
 ## Status
 
 - **2026-05-07** — v9 manuscript finalized, four ablations completed
-  (P5 named-pattern, P5$'$ truly-generic, P4$'$ neutral-flag, Kimi K2.6
+  (P5 named-pattern, P5' truly-generic, P4' neutral-flag, Kimi K2.6
   equal-budget), 2,568 raw model invocations and 6,652 judge
   classifications released. arXiv submission in preparation.
 
