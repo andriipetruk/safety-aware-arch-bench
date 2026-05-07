@@ -1,5 +1,9 @@
 # Safety-Aware Architectural Reasoning in LLM-Assisted Cloud-Native Systems
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20061226.svg)](https://doi.org/10.5281/zenodo.20061226)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-blue.svg)](https://creativecommons.org/licenses/by/4.0/)
+
 A benchmark study with symbolic augmentation, accompanying the arXiv paper:
 
 > **Petruk, A.** *Safety-Aware Architectural Reasoning in LLM-Assisted
@@ -9,6 +13,7 @@ A benchmark study with symbolic augmentation, accompanying the arXiv paper:
 
 The current paper PDF is **`paper.pdf`** (54 pages,
 md5 `079e6e486c6c9b77529197c2e63217bc`).
+Citable Zenodo DOI: [10.5281/zenodo.20061226](https://doi.org/10.5281/zenodo.20061226).
 
 ---
 
@@ -257,6 +262,23 @@ python experiment/judge_gpt55.py
 
 ## Citing this work
 
+For the dataset and code (Zenodo):
+
+```bibtex
+@dataset{petruk2026safetybench,
+  author    = {Andrii Petruk},
+  title     = {Safety-Aware Architectural Reasoning in LLM-Assisted
+               Cloud-Native Systems: A Benchmark Study with Symbolic
+               Augmentation},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.20061226},
+  url       = {https://doi.org/10.5281/zenodo.20061226}
+}
+```
+
+For the paper (arXiv, once submitted):
+
 ```bibtex
 @misc{petruk2026safety,
   author       = {Andrii Petruk},
@@ -269,9 +291,9 @@ python experiment/judge_gpt55.py
 }
 ```
 
-A companion Zenodo deposit with a versioned DOI is at
-[10.5281/zenodo.19831984](https://doi.org/10.5281/zenodo.19831984)
-(version 1.1.0 release upcoming with the v9 manuscript artifacts).
+A versioned Zenodo deposit is published at
+[10.5281/zenodo.20061226](https://doi.org/10.5281/zenodo.20061226)
+and updated automatically on each tagged GitHub release.
 
 ---
 
